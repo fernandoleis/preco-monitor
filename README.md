@@ -142,6 +142,13 @@ Magalu, Casas Bahia, Extra e Ponto Frio bloquearam as consultas diretas com HTTP
 O servidor do GitHub pode apresentar resultado diferente. O resumo das execuções mostra as leituras reais;
 o monitor não inventa preços para as lojas bloqueadas.
 
+Na execução de validação do GitHub com Chromium em 27/11/2026 às 16:35 (Brasília),
+a Loja do Mecânico retornou **R$ 809,90**, salvo como primeira referência observada.
+Magalu, Casas Bahia, Extra, Ponto e Pelando continuaram indisponíveis a partir do servidor.
+O monitor está agendado, mas a cobertura inicial é parcial; uma execução verde significa que o programa rodou
+e persistiu os resultados, não que todas as fontes foram lidas. Os 25 testes de regras passaram no GitHub.
+O Telegram permanece pendente dos secrets e de uma mensagem de teste entregue.
+
 ## Referências
 
 - [Telegram Bot API — sendMessage](https://core.telegram.org/bots/api#sendmessage)
