@@ -40,9 +40,9 @@ jobs:
               matches = set()
               for update in payload.get('result', []):
                   msg = update.get('message', {})
-                  if (msg.get('from', {}).get('username', '').lower() == 'fernandoleis'
+                  if (msg.get('chat', {}).get('type') == 'private'
                       and msg.get('chat', {}).get('type') == 'private'
-                      and msg.get('text') == '/start'):
+                      and msg.get('text') == '/start PM_43B58E2962A04D91'):
                       matches.add(str(msg['chat']['id']))
               if len(matches) != 1:
                   raise RuntimeError('Não foi encontrado um chat privado único autorizado por /start')
