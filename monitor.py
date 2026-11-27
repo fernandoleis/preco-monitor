@@ -252,14 +252,26 @@ def extract_price(html, prod, loja=None):
 
 
 def fetch_price(prod, loja):
+    error = None
     try:
         html, final_url = get_page(loja["url"])
         price, error = extract_price(html, prod, loja)
-        return {**loja, "url": final_url, "preco": price, "erro": error}
+        if price is not None:
+            return {**loja, "url": final_url, "preco": price, "erro": None}
     except requests.HTTPError as exc:
-        return {**loja, "preco": None, "erro": f"HTTP {exc.response.status_code}"}
+        error = f"HTTP {exc.response.status_code}"
     except (requests.RequestException, ValueError, KeyError):
-        return {**loja, "preco": None, "erro": "falha de rede, redirecionamento ou seletor inválido"}
+        error = "falha de rede, redirecionamento ou seletor inválido"
+    if os.getenv("MONITOR_BROWSER") == "1":
+        from renderer import render_page
+        try:
+            allowed = STORES[store_for_url(loja["url"])]["dominios"]
+            html, final_url = render_page(loja["url"], allowed)
+            price, rendered_error = extract_price(html, prod, loja)
+            return {**loja, "url": final_url, "preco": price, "erro": rendered_error}
+        except ValueError:
+            error += "; navegador também indisponível"
+    return {**loja, "preco": None, "erro": error}
 
 
 def search_links(prod, key):

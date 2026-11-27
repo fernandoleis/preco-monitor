@@ -114,6 +114,9 @@ da persistência pode excepcionalmente repetir uma mensagem.
 
 O extrator rejeita 220V para a W3 cadastrada, variantes ambíguas, usados, ofertas sem estoque,
 preços não finitos e valores abaixo do mínimo plausível. Não usa ofertas agregadas que possam misturar variantes.
+No GitHub, um navegador Chromium padrão tenta carregar páginas que não responderam à consulta HTTP.
+Não utiliza login, proxies, disfarce de navegador nem resolução de captcha; um bloqueio persistente permanece como falha.
+Para ativar também localmente: `python -m playwright install chromium --only-shell` e defina `MONITOR_BROWSER=1`.
 Quando uma loja não publica JSON-LD confiável, é possível configurar `seletor` e `seletor_estoque` juntos,
 delimitando o preço total e a disponibilidade do produto principal. Não há tentativa de resolver captchas.
 

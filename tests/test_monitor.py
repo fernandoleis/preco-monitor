@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import monitor as m
+import requests
 from manage import manage
 
 PRODUCT = {"id": "wap-w3", "nome": "WAP W3 127V", "termos_obrigatorios": ["wap", "spot cleaner", "w3"],
@@ -24,6 +25,17 @@ def state():
 
 
 class ExtractionTests(unittest.TestCase):
+    def test_browser_fallback_validates_rendered_product(self):
+        response = requests.Response()
+        response.status_code = 403
+        error = requests.HTTPError(response=response)
+        with patch.object(m, 'get_page', side_effect=error), patch.dict(m.os.environ, {'MONITOR_BROWSER':'1'}), patch('renderer.render_page', return_value=(page(), PRODUCT['lojas'][0]['url'])):
+            self.assertEqual(m.fetch_price(PRODUCT, PRODUCT['lojas'][0])['preco'], 600)
+
+    def test_browser_fallback_does_not_accept_220v(self):
+        with patch.object(m, 'get_page', side_effect=ValueError('blocked')), patch.dict(m.os.environ, {'MONITOR_BROWSER':'1'}), patch('renderer.render_page', return_value=(page(title='WAP Spot Cleaner W3 220V'), PRODUCT['lojas'][0]['url'])):
+            self.assertIsNone(m.fetch_price(PRODUCT, PRODUCT['lojas'][0])['preco'])
+
     def test_current_product_only(self):
         other = {"@type": "Product", "name": "WAP Spot Cleaner W3 220V", "offers": {
             "@type": "Offer", "price": "399", "priceCurrency": "BRL", "availability": "https://schema.org/InStock"}}

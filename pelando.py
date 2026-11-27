@@ -1,5 +1,6 @@
 """Leitura das páginas públicas do Pelando; não acessa carrinho nem aplica cupons."""
 import hashlib
+import os
 import re
 from urllib.parse import quote_plus, urljoin, urlsplit
 
@@ -10,13 +11,22 @@ from bs4 import BeautifulSoup
 def get_pelando_page(url):
     if urlsplit(url).scheme != "https" or urlsplit(url).hostname != "www.pelando.com.br":
         raise ValueError("URL fora do Pelando")
-    r = requests.get(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "pt-BR,pt;q=0.9"},
-                     timeout=(7, 20), allow_redirects=False)
-    r.raise_for_status()
-    if r.is_redirect:
-        raise ValueError("Pelando redirecionou a consulta")
-    r.encoding = "utf-8"
-    return r.text
+    try:
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "pt-BR,pt;q=0.9"},
+                         timeout=(7, 20), allow_redirects=False)
+        r.raise_for_status()
+        if r.is_redirect:
+            raise ValueError("Pelando redirecionou a consulta")
+        r.encoding = "utf-8"
+        if '<h1' not in r.text:
+            raise ValueError("Página pública não disponível no HTML")
+        return r.text
+    except (requests.RequestException, ValueError):
+        if os.getenv("MONITOR_BROWSER") != "1":
+            raise
+        from renderer import render_page
+        html, _ = render_page(url, ["www.pelando.com.br"])
+        return html
 
 
 def search_url(prod):
