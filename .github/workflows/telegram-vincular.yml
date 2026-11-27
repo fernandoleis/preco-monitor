@@ -56,7 +56,12 @@ jobs:
           
           try:
               main()
-          except Exception:
+          except Exception as exc:
+              print('Falha segura:', type(exc).__name__)
+              if isinstance(exc, RuntimeError):
+                  print(str(exc))
+              if hasattr(exc, 'code'):
+                  print('HTTP:', exc.code)
               print('Falha no vínculo do Telegram. Nenhum token ou identificador foi exibido.')
               raise SystemExit(1)
           PY
