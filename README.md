@@ -147,7 +147,11 @@ a Loja do Mecânico retornou **R$ 809,90**, salvo como primeira referência obse
 Magalu, Casas Bahia, Extra, Ponto e Pelando continuaram indisponíveis a partir do servidor.
 O monitor está agendado, mas a cobertura inicial é parcial; uma execução verde significa que o programa rodou
 e persistiu os resultados, não que todas as fontes foram lidas. Os 25 testes de regras passaram no GitHub.
-O Telegram permanece pendente dos secrets e de uma mensagem de teste entregue.
+O Telegram foi configurado no bot [@fernandoleis_preco_monitor_bot](https://t.me/fernandoleis_preco_monitor_bot).
+Os dois secrets estão cadastrados no GitHub. Em 27/11/2026 às 16:56 (Brasília),
+a mensagem de teste foi entregue e conferida na conversa do bot.
+[Execução de teste de entrega](https://github.com/fernandoleis/preco-monitor/actions/runs/46059987733).
+Nenhum token, telefone ou identificador do chat faz parte dos arquivos do projeto.
 
 ## Referências
 
