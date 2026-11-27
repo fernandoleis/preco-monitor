@@ -1,0 +1,29 @@
+configuracoes:
+  alertar_falha_apos_horas: 6
+
+produtos:
+  - id: wap-w3-127v
+    nome: WAP Extratora Spot Cleaner W3 Portátil (110V/127V)
+    ativo: true
+    busca: WAP Spot Cleaner W3
+    termos_obrigatorios: [wap, spot cleaner, w3]
+    voltagem: 110/127
+    preco_minimo_plausivel: 300
+    preco_alvo: null
+    menor_preco_conhecido: null
+    busca_automatica: true
+    pelando: true
+    lojas_busca: [magalu, casas_bahia, extra, ponto, mecanico]
+    lojas:
+      - nome: Magalu (127V)
+        url: https://www.magazineluiza.com.br/wap-spot-cleaner-w3-127v-extratora-portatil-1450w-com-bico-de-autolimpeza-cinza-roxo/p/fh881k15c9/ep/exca/
+      - nome: Casas Bahia (127V)
+        url: https://www.casasbahia.com.br/extratora-portatil-3-em-1-wap-spot-cleaner-w3-1450w-127v/p/1570747393
+      - nome: Casas Bahia (anúncio original, validar 110V na página)
+        url: https://www.casasbahia.com.br/extratora-de-sujeiras-portatil-wap-spot-cleaner-w3-1450w-3-em-1-para-tapetes-carpetes-estofados-e-colchoes-cinza-e-roxo/p/55065789
+      - nome: Extra (127V)
+        url: https://www.extra.com.br/extratora-portatil-3-em-1-wap-spot-cleaner-w3-1450w-127v/p/1570747393
+      - nome: Loja do Mecânico (110V)
+        url: https://www.lojadomecanico.com.br/produto/597312/22/739/extratora-portatil-spot-cleaner-w3-1450w-110mbar-110v-wap-fw009468
+      - nome: Ponto Frio (127V)
+        url: https://www.pontofrio.com.br/extratora-portatil-3-em-1-wap-spot-cleaner-w3-1450w-127v/p/1570747393

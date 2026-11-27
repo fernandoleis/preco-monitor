@@ -1,0 +1,80 @@
+name: Gerenciar produtos
+run-name: Produtos — ${{ inputs.acao }} — ${{ inputs.id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: Operação (cadastro cria um produto novo)
+        type: choice
+        options: [cadastrar, pausar, ativar]
+        required: true
+      id:
+        description: ID único, ex. geladeira-brastemp-bro85-127v
+        type: string
+        required: true
+      nome:
+        description: Nome do produto (obrigatório para cadastrar)
+        type: string
+      termos:
+        description: Marca e modelo separados por vírgula, ex. Brastemp,BRO85
+        type: string
+      voltagem:
+        description: Voltagem aceita
+        type: choice
+        options: ["110/127", "220", "bivolt", "nao-se-aplica"]
+        default: "110/127"
+      preco_alvo:
+        description: Preço-alvo opcional, ex. 3500.00
+        type: string
+      minimo_plausivel:
+        description: Descartar valores abaixo disso, ex. 1500 para geladeira
+        type: string
+        default: "100"
+      urls:
+        description: Links de produtos nas lojas separados por ponto e vírgula (opcional)
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preco-monitor-state
+  cancel-in-progress: false
+
+jobs:
+  configurar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Aplicar configuração
+        env:
+          PRODUCT_ACTION: ${{ inputs.acao }}
+          PRODUCT_ID: ${{ inputs.id }}
+          PRODUCT_NAME: ${{ inputs.nome }}
+          PRODUCT_TERMS: ${{ inputs.termos }}
+          PRODUCT_VOLTAGE: ${{ inputs.voltagem }}
+          PRODUCT_TARGET: ${{ inputs.preco_alvo }}
+          PRODUCT_MINIMUM: ${{ inputs.minimo_plausivel }}
+          PRODUCT_URLS: ${{ inputs.urls }}
+        run: python manage.py
+      - name: Salvar produtos
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add config.yaml
+          if ! git diff --staged --quiet; then
+            git commit -m "Atualiza produtos monitorados"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          echo "Configuração salva. O monitor usará a lista no próximo horário agendado." >> "$GITHUB_STEP_SUMMARY"
