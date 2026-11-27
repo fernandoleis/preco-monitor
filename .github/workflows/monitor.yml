@@ -5,7 +5,7 @@ on:
     - cron: "7,22,37,52 * * * *"
   push:
     branches: [main]
-    paths: ["monitor.py", "pelando.py", "renderer.py", "config.yaml", "requirements.txt", ".github/workflows/monitor.yml"]
+    paths: ["monitor.py", "pelando.py", "renderer.py", "telegram_public.py", "telegram_offers.py", "config.yaml", "requirements.txt", ".github/workflows/monitor.yml"]
   workflow_dispatch:
     inputs:
       modo:

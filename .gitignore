@@ -5,3 +5,12 @@ __pycache__/
 .env.*
 !.env.example
 *.tmp
+.private/
+runtime/
+*.session
+*.session-*
+*.dpapi
+telegram_local.json
+telegram_state.json
+qr*.png
+*.log

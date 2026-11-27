@@ -4,7 +4,7 @@
 [![Testes](https://github.com/fernandoleis/preco-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/fernandoleis/preco-monitor/actions/workflows/tests.yml)
 
 Monitora produtos configuráveis em Magalu, Casas Bahia, Extra, Ponto Frio e Loja do Mecânico,
-e procura promoções com cupons no Pelando.
+e procura promoções com cupons no Pelando e nos canais públicos do Telegram cadastrados.
 Produto inicial: **WAP Extratora Spot Cleaner W3 Portátil, somente 110V/127V**.
 
 ## Como acompanhar
@@ -153,7 +153,56 @@ a mensagem de teste foi entregue e conferida na conversa do bot.
 [Execução de teste de entrega](https://github.com/fernandoleis/preco-monitor/actions/runs/46059987733).
 Nenhum token, telefone ou identificador do chat faz parte dos arquivos do projeto.
 
+## Ofertas do Telegram
+
+Os 11 canais públicos cadastrados em `telegram_publico.canais` são consultados pelo GitHub a cada execução.
+O filtro usa `telegram_busca` (ou o último termo obrigatório do produto), confirma todos os termos do modelo
+e exige a voltagem do cadastro no texto. Ofertas sem voltagem ou com 220V junto de 127V são descartadas.
+Não é preciso entrar nos canais para ler uma prévia pública. Canais sem prévia pública ficam indisponíveis
+nesse coletor; `@promocarrinho` não forneceu uma prévia reconhecida na validação local.
+
+Mensagens de até 24h podem gerar avisos de **preço anunciado**, com cupom, condições e link da publicação.
+Esses preços não alteram o menor preço confirmado nas lojas. Parcelas, frete e valor de desconto não são
+tratados como preço total. A mesma combinação de produto, preço e cupom é deduplicada entre canais por 24h.
+A disponibilidade e a aplicação do cupom ainda precisam ser conferidas no carrinho.
+
+### Grupos e canais da sua conta — leitor local Windows
+
+Um bot não herda os grupos da sua conta. O leitor opcional `telegram_local.py` usa uma sessão própria
+da API do Telegram, autorizada por QR code. Ele enumera os grupos/canais da conta, incluindo arquivados,
+e pesquisa apenas os modelos ativos nas últimas 24h; não pesquisa conversas individuais.
+Também tenta os 11 canais listados, sem entrar automaticamente neles.
+
+```text
+python -m pip install -r requirements-local.txt
+python telegram_local.py --setup
+python telegram_local.py --setup --code-login
+python telegram_local.py --sync-config
+```
+
+O formulário abre em `http://127.0.0.1:8768/`. Preencha API ID/hash de `my.telegram.org`, token do bot
+e o chat ID privado. No celular, use **Configurações → Dispositivos → Conectar dispositivo**.
+Se houver senha de duas etapas, digite-a somente no formulário local; ela não é salva.
+Se o QR code expirar, use `--setup --code-login`: o telefone e o código recebido no aplicativo
+são digitados somente no formulário local. Não são salvos nos arquivos do projeto.
+
+Credenciais, sessão e estado dos grupos são cifrados com DPAPI para o usuário atual do Windows,
+na pasta `runtime/` (ou `--private-dir`). Nunca copie essa pasta para o repositório ou para o ZIP.
+A sessão permite acesso à conta: ela fica apenas neste computador e pode ser revogada em Dispositivos.
+Nenhum conteúdo de grupo privado é enviado ao GitHub. Alertas correspondentes são enviados ao seu bot.
+
+`--sync-config` lê a configuração pública atual do repositório, permitindo trocar o produto no formulário
+**Gerenciar produtos** sem mudar o leitor local. Configure o Agendador de Tarefas do Windows para executar
+esse comando a cada 15 minutos, sem sobrepor execuções. O helper `install_local_task.ps1`
+registra a tarefa `PrecoMonitorTelegram` para o usuário conectado, sem senha e sem privilégios de administrador.
+O computador precisa estar ligado e conectado, com esse usuário logado.
+Limites de requisição do Telegram são respeitados e adiam novas tentativas. Fontes sem permissão ficam
+registradas como indisponíveis. O estado local consulta as ofertas públicas já vistas para reduzir repetição;
+uma coleta pública simultânea pode excepcionalmente produzir o mesmo aviso nos dois coletores.
+
 ## Referências
 
 - [Telegram Bot API — sendMessage](https://core.telegram.org/bots/api#sendmessage)
+- [Aplicativo da API do Telegram](https://core.telegram.org/api/obtaining_api_id)
+- [Telethon — sessões e proteção da chave de autorização](https://docs.telethon.dev/en/stable/concepts/sessions.html)
 - [GitHub Actions — schedule](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)

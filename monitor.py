@@ -365,7 +365,7 @@ def flush_pending(state, now, save):
         print("Telegram pendente de configuração: coleta e histórico continuam ativos.")
         return
     for key, item in list(state["pendentes"].items()):
-        expired_price = (key.endswith(":preco") or ":pelando-" in key) and elapsed_hours(item["em"], now) > 24
+        expired_price = (key.endswith(":preco") or ":pelando-" in key or ":telegram-" in key) and elapsed_hours(item["em"], now) > 24
         if expired_price or send_telegram(item["texto"]):
             del state["pendentes"][key]
             save(state)  # persistir confirmação a cada envio
@@ -387,6 +387,9 @@ def run(cfg, state, *, dry=False, force_discovery=False, only=None, save=lambda 
     for key in list(state["pendentes"]):
         if key.rsplit(":", 1)[0] not in all_active_keys:
             del state["pendentes"][key]
+    if cfg.get("telegram_publico", {}).get("ativo", False):
+        from telegram_public import update
+        update(cfg, active, state, now, dry=dry)
     total_ok = total_failed = 0
     for prod in active:
         key = state_key(prod)
