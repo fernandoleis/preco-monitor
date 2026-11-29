@@ -13,42 +13,42 @@
       "lojas": {
         "https://www.magazineluiza.com.br/wap-spot-cleaner-w3-127v-extratora-portatil-1450w-com-bico-de-autolimpeza-cinza-roxo/p/fh881k15c9/ep/exca/": {
           "nome": "Magalu (127V)",
-          "verificado_em": "2026-11-29T07:14:01+00:00",
+          "verificado_em": "2026-11-29T16:24:48+00:00",
           "erro": "HTTP 403; navegador também indisponível",
           "falha_desde": "2026-11-27T19:32:21+00:00",
           "falha_avisada": true
         },
         "https://www.casasbahia.com.br/extratora-portatil-3-em-1-wap-spot-cleaner-w3-1450w-127v/p/1570747393": {
           "nome": "Casas Bahia (127V)",
-          "verificado_em": "2026-11-29T07:14:01+00:00",
+          "verificado_em": "2026-11-29T16:24:48+00:00",
           "erro": "HTTP 403; navegador também indisponível",
           "falha_desde": "2026-11-27T19:32:21+00:00",
           "falha_avisada": true
         },
         "https://www.casasbahia.com.br/extratora-de-sujeiras-portatil-wap-spot-cleaner-w3-1450w-3-em-1-para-tapetes-carpetes-estofados-e-colchoes-cinza-e-roxo/p/55065789": {
           "nome": "Casas Bahia (anúncio original, validar 110V na página)",
-          "verificado_em": "2026-11-29T07:14:01+00:00",
+          "verificado_em": "2026-11-29T16:24:48+00:00",
           "erro": "HTTP 403; navegador também indisponível",
           "falha_desde": "2026-11-27T19:32:21+00:00",
           "falha_avisada": true
         },
         "https://www.extra.com.br/extratora-portatil-3-em-1-wap-spot-cleaner-w3-1450w-127v/p/1570747393": {
           "nome": "Extra (127V)",
-          "verificado_em": "2026-11-29T07:14:01+00:00",
+          "verificado_em": "2026-11-29T16:24:48+00:00",
           "erro": "HTTP 403; navegador também indisponível",
           "falha_desde": "2026-11-27T19:32:21+00:00",
           "falha_avisada": true
         },
         "https://www.lojadomecanico.com.br/produto/597312/22/739/extratora-portatil-spot-cleaner-w3-1450w-110mbar-110v-wap-fw009468": {
           "nome": "Loja do Mecânico (busca)",
-          "verificado_em": "2026-11-29T07:14:01+00:00",
+          "verificado_em": "2026-11-29T16:24:48+00:00",
           "erro": null,
           "ultimo_preco": 809.9,
-          "sucesso_em": "2026-11-29T07:14:01+00:00"
+          "sucesso_em": "2026-11-29T16:24:48+00:00"
         },
         "https://www.pontofrio.com.br/extratora-portatil-3-em-1-wap-spot-cleaner-w3-1450w-127v/p/1570747393": {
           "nome": "Ponto Frio (127V)",
-          "verificado_em": "2026-11-29T07:14:01+00:00",
+          "verificado_em": "2026-11-29T16:24:48+00:00",
           "erro": "HTTP 403; navegador também indisponível",
           "falha_desde": "2026-11-27T19:32:21+00:00",
           "falha_avisada": true
@@ -56,7 +56,7 @@
       },
       "nome": "WAP Extratora Spot Cleaner W3 Portátil (110V/127V)",
       "voltagem": "110/127",
-      "verificado_em": "2026-11-29T07:14:01+00:00",
+      "verificado_em": "2026-11-29T16:24:48+00:00",
       "pelando": {
         "vistos": {},
         "falha_desde": "2026-11-27T19:32:21+00:00",
@@ -86,59 +86,59 @@
   "pendentes": {},
   "telegram_publico": {
     "promocaozinha": {
-      "verificado_em": "2026-11-29T07:14:01+00:00",
+      "verificado_em": "2026-11-29T16:24:48+00:00",
       "erro": null,
       "mensagens_lidas": 0
     },
     "promocasinha": {
-      "verificado_em": "2026-11-29T07:14:01+00:00",
+      "verificado_em": "2026-11-29T16:24:48+00:00",
       "erro": null,
       "mensagens_lidas": 20
     },
     "comdescontinho": {
-      "verificado_em": "2026-11-29T07:14:01+00:00",
+      "verificado_em": "2026-11-29T16:24:48+00:00",
       "erro": null,
       "mensagens_lidas": 3
     },
     "promopraeles": {
-      "verificado_em": "2026-11-29T07:14:01+00:00",
+      "verificado_em": "2026-11-29T16:24:48+00:00",
       "erro": null,
       "mensagens_lidas": 20
     },
     "promocarrinho": {
-      "verificado_em": "2026-11-29T07:14:01+00:00",
+      "verificado_em": "2026-11-29T16:24:48+00:00",
       "erro": "prévia pública bloqueada/indisponível",
       "mensagens_lidas": 0,
       "falha_desde": "2026-11-27T20:39:21+00:00",
       "falha_avisada": true
     },
     "ofertafitness": {
-      "verificado_em": "2026-11-29T07:14:01+00:00",
+      "verificado_em": "2026-11-29T16:24:48+00:00",
       "erro": null,
       "mensagens_lidas": 0
     },
     "ofertanatura": {
-      "verificado_em": "2026-11-29T07:14:01+00:00",
+      "verificado_em": "2026-11-29T16:24:48+00:00",
       "erro": null,
       "mensagens_lidas": 0
     },
     "fralda": {
-      "verificado_em": "2026-11-29T07:14:01+00:00",
+      "verificado_em": "2026-11-29T16:24:48+00:00",
       "erro": null,
       "mensagens_lidas": 0
     },
     "promobrinquedo": {
-      "verificado_em": "2026-11-29T07:14:01+00:00",
+      "verificado_em": "2026-11-29T16:24:48+00:00",
       "erro": null,
       "mensagens_lidas": 0
     },
     "promoleitura": {
-      "verificado_em": "2026-11-29T07:14:01+00:00",
+      "verificado_em": "2026-11-29T16:24:48+00:00",
       "erro": null,
       "mensagens_lidas": 0
     },
     "promoescolar": {
-      "verificado_em": "2026-11-29T07:14:01+00:00",
+      "verificado_em": "2026-11-29T16:24:48+00:00",
       "erro": null,
       "mensagens_lidas": 0
     }
