@@ -1,5 +1,7 @@
 # Monitor de preços
 
+> **Monitoramento pausado em 30/11/2026.** O agendamento no GitHub foi removido, o job de coleta está desativado e os produtos/canais estão pausados. A tarefa `PrecoMonitorTelegram` no Windows foi desativada. O código e o histórico foram preservados para uma futura reativação.
+
 [![Monitor de preços](https://github.com/fernandoleis/preco-monitor/actions/workflows/monitor.yml/badge.svg)](https://github.com/fernandoleis/preco-monitor/actions/workflows/monitor.yml)
 [![Testes](https://github.com/fernandoleis/preco-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/fernandoleis/preco-monitor/actions/workflows/tests.yml)
 
